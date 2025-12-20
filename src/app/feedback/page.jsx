@@ -1,12 +1,15 @@
 import FeedbackCard from '@/components/cards/FeedbackCard/FeedbackCard';
 import Link from 'next/link';
 import React from 'react';
-
+export const dynamic = 'force-dynamic'
 export const metadata={
     title: 'Feedback'
 }
 const getFeedback=async()=>{
-    const res = await fetch(`${process.env.NEXT_PUBLIC_SITE_DOMAIN}/api/feedback`)
+    const res = await fetch(`${process.env.NEXT_PUBLIC_SITE_DOMAIN}/api/feedback`,{
+     
+     next: {revalidate: 5}
+    })
     const data = await res.json()
     return data
 
@@ -22,7 +25,7 @@ const page =async() => {
             </div>
             <div className='space-y-3 my-2'>
                 {
-                    feedbacks.map(feedback=><FeedbackCard key={feedback.id} feedback={feedback}></FeedbackCard>)
+                    feedbacks.map(feedback=><FeedbackCard key={feedback._id} feedback={feedback}></FeedbackCard>)
 
                 }
             </div>

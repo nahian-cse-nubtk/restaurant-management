@@ -1,6 +1,7 @@
 import { ObjectId } from "mongodb"
 import { feedback } from "../../route"
 import { feedbackCollection } from "../../lib/dbconnect"
+import { revalidatePath } from "next/cache"
 
 export async function GET(request,{params}) {
   const {id} =await params
@@ -24,6 +25,7 @@ export async function PATCH(request,{params}) {
         }
     }
     const result = await feedbackCollection.updateOne(query,updatedDoc)
+    revalidatePath('/feedback')
     return Response.json(result)
 
 }
