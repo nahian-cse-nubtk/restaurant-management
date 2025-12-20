@@ -1,5 +1,19 @@
+import Image from "next/image";
 import React from "react";
 
+export async function generateMetadata({params}) {
+  const {id} = await params
+  const res = await fetch(
+    `https://taxi-kitchen-api.vercel.app/api/v1/foods/${id}`
+  );
+  const {details={}} = await res.json()
+
+  return{
+    title: details.title
+  }
+
+
+}
 export function generateStaticParams() {
   return [{ id: "52898" }, { id: "52955" }, { id: "52926" }];
 }
@@ -30,7 +44,9 @@ const Page = async ({ params }) => {
   return (
     <div className="max-w-3xl mx-auto p-6">
       {/* Food Image */}
-      <img
+      <Image
+      width={300}
+      height={300}
         src={foodImg}
         alt={title}
         className="w-full h-72 object-cover rounded-xl shadow"

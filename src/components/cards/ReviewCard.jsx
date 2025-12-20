@@ -1,6 +1,10 @@
 "use client";
+import { Anek_Bangla } from "next/font/google";
+import Image from "next/image";
 import { useState } from "react";
-
+const anek = Anek_Bangla({
+  weight: ['400','500']
+})
 export default function ReviewCard({ review }) {
   const { user, email, photo, rating, review: text, likes, date } = review;
 
@@ -16,7 +20,9 @@ export default function ReviewCard({ review }) {
     <div className="border rounded-xl p-5 shadow-md bg-white hover:shadow-lg transition">
       {/* User Info */}
       <div className="flex items-center gap-4">
-        <img
+        <Image
+        width={150}
+        height={150}
           src={photo}
           alt={user}
           className="w-14 h-14 rounded-full object-cover border"
@@ -45,7 +51,7 @@ export default function ReviewCard({ review }) {
       </div>
 
       {/* Review Text */}
-      <p className="mt-3 text-gray-700 leading-relaxed">{text}</p>
+      <p className={`mt-3 text-gray-700 leading-relaxed ${anek.className}`}>{text}</p>
 
       {/* Date */}
       <p className="text-gray-400 text-sm mt-3">
